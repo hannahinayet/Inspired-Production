@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inspired Production landing page</title>
+    <meta
+      name="description"
+      content="Inspired Production LLC is a rapidly growing medical equipment company, dedicated to providing high-quality, affordable, and internationally certified medical equipment. We offer a comprehensive range of diagnostic, therapeutic, monitoring, and life-support equipment, serving over 50 countries. Our commitment to customer service excellence and our global presence make us a trusted partner for healthcare professionals. We are proud to be ISO 13485 certified, ensuring our products meet the highest quality standards. Visit our website to explore our product catalog and learn more about our services."
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='js/swiper-bundle.min.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome-free-6.7.1-web 2/css/all.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome-free-6.7.1-web 2/css/all.min.css') }}"/>
+  </head>
+
+  <body>
+    <header id="header">
+      <a href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='images/inspired-production.png') }}" alt="" class="logo" width="160">
+      </a>
+      <nav>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('products') }}">Products</a>
+        <a href="{{ url_for('blogs') }}">Blogs</a>
+        <a href="{{ url_for('contact' )}}">Contact Us</a>
+      </nav>
+
+      <div class="nav-btn">
+        <a class="btn" href="#" target="_blank" rel="noopener noreferrer">Get in Touch</a>
+        <a class="btn login" href="{{ url_for('login')}}" target="_blank">Log In</a>
+      </div>
+      <div class="navicon">
+        <label for="open-menu">
+          <i class="fa fa-navicon"></i>
+        </label>
+        <input type="radio" name="toggle-menu" id="open-menu">
+        <input type="radio" name="toggle-menu" id="close-menu">
+        <div class="mobile-nav">
+          <div class="close-navicon">
+            <label for="close-menu" id="close-menu">
+              <i class="fa fa-times"></i>
+            </label>
+            <a href="{{ url_for('home') }}">
+              <img src="{{ url_for('static', filename='images/inspired-production.png') }}" alt="logo" width="150">
+            </a>
+            <nav>
+              <a href="{{ url_for('about') }}">About Us</a>
+              <a href="{{ url_for('products') }}">Products</a>
+              <a href="{{ url_for('blogs') }}">Blogs</a>
+              <a href="{{ url_for('contact' )}}">Contact Us</a>
+              <a class="btn login" href="{{ url_for('login')}}" target="_blank" rel="noopener noreferrer">Log In</a>
+            </nav>
+          </div>
+          
+        </div>
+      </div>
+    </header>
+    
+    <main id="home">
+      <div class="home-hero">
+        <video
+          autoplay
+          muted
+          loop
+          src="{{ url_for('static', filename='videos/index-video-bg.mp4') }}"
+          style="width: 100%; height: 100%"
+        ></video>
+        <div class="overlay"></div>
+        <h1>
+          Equipment<br>
+          <span class="h1-child1">Innovating Healthcare</span>
+          <span class="h1-child2"> and </span>
+          <span class="h1-child3">Empowering Hospitals.</span>
+        </h1>
+        <p>
+          At Inspired Production, we transform ideas into impactful
+          healthcare solutions—specializing in medical equipment, technology,
+          clinical coding, and hospital empowerment.
+        </p>
+      </div>
+
+      <div class="after-hero">
+        <section>
+          <h2>Transforming Innovation into Trusted <br>Clinical Technologies</h2>
+          <p>
+            Inspired Production is a cross-functional company bridging
+            innovation and healthcare. With a unique blend of medical
+            technology, clinical coding expertise, and a passion for empowering
+            hospitals, we deliver practical, future-ready solutions that improve
+            lives and enhance care delivery.
+          </p>
+          <a href="#" target="_blank" rel="noopener noreferrer">Explore our Service</a
+          ><a class="btn" href="#" target="_blank" rel="noopener noreferrer">Book a Call</a>
+        </section>
+        <article>
+          <img src="{{ url_for('static', filename='images/pexels-fr3nks-287237.jpg') }}" alt="">
+          <p>Health care Technology</p>
+        </article>
+      </div>
+
+      <div class="feature-product-carousel">
+        <h2>Our Feature Products</h2>
+        <div class="feature-products-slider-con swiper">
+          <div class="products-slides swiper-wrapper">
+            <article class="swiper-slide">
+              <img src="{{ url_for('static', filename='images/eye-product01.jpg') }}" alt="product">
+              <p>
+                One of our very great product
+                <br><span>$7000</span>
+              </p>
+              <br>
+              <a href="#" target="_blank" rel="noopener noreferrer">Learn more</a>
+            </article>
+
+            <article class="swiper-slide">
+              <img src="{{ url_for('static', filename='images/eye-product02.jpg') }}" alt="product">
+              <p>
+                One of our very great product
+                <br><span>$4000</span>
+              </p>
+              <br>
+              <a href="#" target="_blank" rel="noopener noreferrer">Learn more</a>
+            </article>
+
+            <article class="swiper-slide">
+              <img src="{{ url_for('static', filename='images/hrt-product01.avif') }}" alt="product">
+              <p>
+                One of our very great product
+                <br><span>$5000</span>
+              </p>
+              <br>
+              <a href="#" target="_blank" rel="noopener noreferrer">Learn more</a>
+            </article>
+
+            <article class="swiper-slide">
+              <img src="{{ url_for('static', filename='images/hrt-product02.jpg') }}" alt="product">
+              <p>
+                One of our very great product
+                <br><span>$4000</span>
+              </p>
+              <br>
+              <a href="#" target="_blank" rel="noopener noreferrer">Learn more</a>
+            </article>
+
+            <article class="swiper-slide">
+              <img src="{{ url_for('static', filename='images/leg-product01.jpg') }}" alt="product">
+              <p>
+                Prosthetic Limbs
+                <br><span>$19000</span>
+              </p>
+              <br>
+              <a href="#" target="_blank" rel="noopener noreferrer">Learn more</a>
+            </article>
+
+
+            <article class="swiper-slide">
+              <img src="{{ url_for('static', filename='images/hrt-product04.webp') }}" alt="product">
+              <p>
+                CT Coronary Angiography
+                <br><span>$19000</span>
+              </p>
+              <br>
+              <a href="#" target="_blank" rel="noopener noreferrer">Learn more</a>
+            </article>
+
+            <article class="swiper-slide">
+              <img src="{{ url_for('static', filename='images/leg-product02.webp') }}" alt="product">
+              <p>
+                Robotic Exoskeletons
+                <br><span>$25000</span>
+              </p>
+              <br>
+              <a href="#" target="_blank" rel="noopener noreferrer">Learn more</a>
+            </article>
+
+            <article class="swiper-slide">
+              <img src="{{ url_for('static', filename='images/hrt-product07.png') }}" alt="product">
+              <p>
+                heart rate monitors
+                <br><span>$400</span>
+              </p>
+              <br>
+              <a href="#" target="_blank" rel="noopener noreferrer">Learn more</a>
+            </article>
+
+            <article class="swiper-slide">
+                <img src="{{ url_for('static', filename='images/hrt-product06.jpeg') }}" alt="product">
+                <p>
+                  ICD 
+                  <br><span>$600</span>
+                </p>
+                <br>
+                <a href="#" target="_blank" rel="noopener noreferrer">Learn more</a>
+            </article>
+
+
+            <article class="swiper-slide">
+              <img src="{{ url_for('static', filename='images/hrt-product03.jpg') }}" alt="product">
+              <p>
+                ICD 
+                <br><span>$26000</span>
+              </p>
+              <br>
+              <a href="#" target="_blank" rel="noopener noreferrer">Learn more</a>
+          </article>
+
+            <article class="swiper-slide">
+                <img src="{{ url_for('static', filename='images/hrt-product05.jpg') }}" alt="product">
+                <p>
+                  Pacemaker device
+                  <br><span>$600</span>
+                </p>
+                <br>
+                <a href="#" target="_blank" rel="noopener noreferrer">Learn more</a>
+            </article>
+
+          </div>
+        </div>
+        <!-- Navigation buttons -->
+        <div class="swiper-button-prev">
+          <i class="fa fa-arrow-left"></i>
+        </div>
+        <div class="swiper-button-next">
+          <i class="fa fa-arrow-right"></i>
+        </div>
+
+        <!-- Pagination -->
+        <div class="swiper-pagination"></div>
+      </div>
+
+      <section id="expertise">
+        <h3>Our Expertise Includes:</h3>
+        <article>
+          <img src="{{ url_for('static', filename='images/ct-scan.png') }}" alt="icon" width="50" />
+          <h4>Healthcare Equipment</h4>
+          <p>
+            Supplying and supporting high-quality, certified clinical tools and
+            devices.
+          </p>
+        </article>
+        <article>
+          <img src="{{ url_for('static', filename='images/heart-rate.png') }}" alt="icon" width="50" />
+          <h4>Health Technology</h4>
+          <p>
+            Delivering digital transformation and IT services for the healthcare
+            industry.
+          </p>
+        </article>
+        <article>
+          <img src="{{ url_for('static', filename='images/website.png') }}" alt="icon" width="50" />
+          <h4>Medical Coding</h4>
+          <p>
+            Delivering digital transformation and IT services for the healthcare
+            industry.
+          </p>
+        </article>
+        <article>
+          <img src="{{ url_for('static', filename='images/networking.png') }}" alt="icon" width="50" />
+          <h4>Hospital Empowerment</h4>
+          <p>
+            Building capacity through training, consulting, and institutional
+            support.
+          </p>
+        </article>
+      </section>
+
+      <section id="solutions">
+        <img src="{{ url_for('static', filename='images/solution-img.jpg') }}" alt="man standing in technology" width="180">
+        <div>
+          <h3>Built for Performance. Designed for Care.</h3>
+          <p>Our machines combine AI-driven technology, remote diagnostics, and seamless support to help healthcare providers deliver safer, faster, and smarter care.</p>
+          <a href="#" target="_blank" rel="noopener noreferrer">Explore Our Solution</a>
+        </div>
+      </section>
+
+      <div class="testimonia-carousel">
+        <div class="testimonia-slider-con swiper">
+          <div class="testimonia-slides swiper-wrapper">
+            <article class="swiper-slide">
+              <div class="profile-data">
+                <img
+                  src="{{ url_for('static', filename='images/profile-icon.jpg') }}"
+                  alt="profile foto"
+                  width="35"
+                  style="border-radius: 50%; border: 0.1rem solid #000"
+                />
+                <h5>
+                  Caren wert <span><br />2022 - 04 - 13</span>
+                </h5>
+              </div>
+              <div class="star-rating">
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+              </div>
+              <p>
+                A Great team to work with, they took over a very complicated
+                project from a previous supply team and did wonderfully.
+                Recommend.
+              </p>
+            </article>
+
+            <article class="swiper-slide">
+              <div class="profile-data">
+                <img
+                  src="{{ url_for('static', filename='images/profile-icon.jpg')}}"
+                  alt="profile foto"
+                  width="35"
+                  style="border-radius: 50%; border: 0.1rem solid #000"
+                />
+                <h5>
+                  Caren wert <span><br />2022 - 04 - 13</span>
+                </h5>
+              </div>
+              <div class="star-rating">
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-o.png') }}" alt="star-o" width="11" />
+              </div>
+              <p>
+                A Great team to work with, they took over a very complicated
+                project from a previous supply team and did wonderfully.
+                Recommend.
+              </p>
+            </article>
+
+            <article class="swiper-slide">
+              <div class="profile-data">
+                <img
+                  src="{{ url_for('static', filename='images/profile-icon.jpg')}}"
+                  alt="profile foto"
+                  width="35"
+                  style="border-radius: 50%; border: 0.1rem solid #000"
+                />
+                <h5>
+                  Caren wert <span><br />2022 - 04 - 13</span>
+                </h5>
+              </div>
+              <div class="star-rating">
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+              </div>
+              <p>
+                A Great team to work with, they took over a very complicated
+                project from a previous supply team and did wonderfully.
+                Recommend.
+              </p>
+            </article>
+
+            <article class="swiper-slide">
+              <div class="profile-data">
+                <img
+                src="{{ url_for('static', filename='images/profile-icon.jpg')}}"
+                alt="profile foto"
+                  width="35"
+                  style="border-radius: 50%; border: 0.1rem solid #000"
+                />
+                <h5>
+                  Caren wert <span><br />2022 - 04 - 13</span>
+                </h5>
+              </div>
+              <div class="star-rating">
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+              </div>
+              <p>
+                A Great team to work with, they took over a very complicated
+                project from a previous supply team and did wonderfully.
+                Recommend.
+              </p>
+            </article>
+
+            <article class="swiper-slide">
+              <div class="profile-data">
+                <img
+                  src="{{ url_for('static', filename='images/profile-icon.jpg')}}"
+                  alt="profile foto"
+                  width="35"
+                  style="border-radius: 50%; border: 0.1rem solid #000"
+                />
+                <h5>
+                  Caren wert <span><br />2022 - 04 - 13</span>
+                </h5>
+              </div>
+              <div class="star-rating">
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-o.png') }}" alt="star-o" width="11" />
+              </div>
+              <p>
+                A Great team to work with, they took over a very complicated
+                project from a previous supply team and did wonderfully.
+                Recommend.
+              </p>
+            </article>
+
+            <article class="swiper-slide">
+              <div class="profile-data">
+                <img
+                  src="{{ url_for('static', filename='images/profile-icon.jpg')}}"
+                  alt="profile foto"
+                  width="35"
+                  style="border-radius: 50%; border: 0.1rem solid #000"
+                />
+                <h5>
+                  Caren wert <span><br />2022 - 04 - 13</span>
+                </h5>
+              </div>
+              <div class="star-rating">
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+              </div>
+              <p>
+                A Great team to work with, they took over a very complicated
+                project from a previous supply team and did wonderfully.
+                Recommend.
+              </p>
+            </article>
+
+            <article class="swiper-slide">
+              <div class="profile-data">
+                <img
+                  src="{{ url_for('static', filename='images/profile-icon.jpg')}}"
+                  alt="profile foto"
+                  width="35"
+                  style="border-radius: 50%; border: 0.1rem solid #000"
+                />
+                <h5>
+                  Caren wert <span><br />2022 - 04 - 13</span>
+                </h5>
+              </div>
+              <div class="star-rating">
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-o.png') }}" alt="star-o" width="11" />
+              </div>
+              <p>
+                A Great team to work with, they took over a very complicated
+                project from a previous supply team and did wonderfully.
+                Recommend.
+              </p>
+            </article>
+
+            <article class="swiper-slide">
+              <div class="profile-data">
+                <img
+                  src="{{ url_for('static', filename='images/profile-icon.jpg')}}"
+                  alt="profile foto"
+                  width="35"
+                  style="border-radius: 50%; border: 0.1rem solid #000"
+                />
+                <h5>
+                  Caren wert <span><br />2022 - 04 - 13</span>
+                </h5>
+              </div>
+              <div class="star-rating">
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+                <img src="{{ url_for('static', filename='images/star-full.png') }}" alt="star-full" width="11" />
+              </div>
+              <p>
+                A Great team to work with, they took over a very complicated
+                project from a previous supply team and did wonderfully.
+                Recommend.
+              </p>
+            </article>
+          </div>
+        </div>
+        <!-- Navigation buttons -->
+        <div class="swiper-button-prev">
+          <i class="fa fa-arrow-left"></i>
+        </div>
+        <div class="swiper-button-next">
+          <i class="fa fa-arrow-right"></i>
+        </div>
+
+        <!-- Pagination -->
+        <div class="swiper-pagination"></div>
+      </div>
+
+      <div class="feature-partner">
+        <img src="{{ url_for('static', filename='images/drivetrudoc-removebg-preview.png') }}" alt="" width="150"/>
+        <img src="{{ url_for('static', filename='images/mohawk-medical-removebg-preview.png') }}" alt="" width="100"/>
+        <img src="{{ url_for('static', filename='images/drivetrudoc-removebg-preview.png') }}" alt="" width="150"/>
+        <img src="{{ url_for('static', filename='images/drivetrudoc-removebg-preview.png') }}" alt="" width="150"/>
+        <img src="{{ url_for('static', filename='images/drivetrudoc-removebg-preview.png') }}" alt="" width="150"/>
+        <img src="{{ url_for('static', filename='images/drivetrudoc-removebg-preview.png') }}" alt="" width="150"/>
+      </div>
+    </main>
+
+    <div class="before-footer">
+      <p>
+        Innovating healthcare through cutting-edge equipment, technology
+        solutions, clinical coding, and hospital empowerment.
+      </p>
+      <a href="#" target="_blank" rel="noopener noreferrer">Book a Call</a>
+    </div>
+
+    <footer>
+      <section class="footer">
+        <section class="news-section">
+          <a href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='images/inspired-production.png') }}" alt="logo" class="logo" width="150">
+          </a>
+          <h2>Email Newsletter</h2>
+          <h5>Stay connected</h5>
+          <p>Get updates, insights, and industry news from Inspired Production.</p>
+          <form action="">
+            <input type="text" placeholder="Fullname" name="fullname"><br>
+            <input type="email" placeholder="Email" id="email" name="email"><br>
+            <button type="submit">Subsrcibe</button>
+          </form>
+        </section>
+        <section class="link-section">
+          <div class="quick-link">
+            <p>Quick Links</p>
+            <a href="#">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Service</a>
+            <a href="#">Projects</a>
+            <a href="#">Blogs</a>
+            <a href="#">Career</a>
+          </div>
+          <div class="services">
+            <p>Our Services</p>
+            <a href="#">Healthcare equipments</a>
+            <a href="#">HealthTech Solutions</a>
+            <a href="#">Clinical Coding</a>
+            <a href="#">Hospital Empowerment</a>
+          </div>
+          <div class="contacts">
+            <p>Contact Imformation</p>
+            <span href="#">Adress: ...........................</span>
+            <span href="#">Phone: +100000000</span>
+            <span href="#">Email: ..........................<span>
+            <article>
+              <p>Follow us on</p>
+              <i class="fab fa-linkedin"></i>
+              <i class="fab fa-facebook"></i>
+              <i class="fab fa-twitter"></i>
+              <i class="fab fa-instagram"></i>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="under-footer">
+        <p>©2025  Inspired Production Co. All rights reserved.</p>
+        <a href="#">Privacy</a>
+        <a href="#">Terms and condition</a>
+      </section>
+    </footer>
+
+    <!--====SWIPPPER JS Script====-->
+    <script src="{{ url_for('static',  filename='js/swiper-bundle.min.js') }}"></script>
+
+    <!--====MAIN JS Script====-->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

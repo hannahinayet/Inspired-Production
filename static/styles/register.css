@@ -1,0 +1,106 @@
+@font-face {
+    font-family: "myFont";
+    src: url("/Poppins/Poppins-Black.ttf");
+    font-weight: 900;
+}
+@font-face {
+    font-family: "myFont";
+    src: url("/Poppins/Poppins-Bold.ttf");
+    font-weight: 700;
+}
+@font-face {
+    font-family: "myFont";
+    src: url("/Poppins/Poppins-SemiBold.ttf");
+    font-weight: 600;
+}
+@font-face {
+    font-family: "myFont";
+    src: url("/Poppins/Poppins-Medium.ttf");
+    font-weight: 500;
+}
+@font-face {
+    font-family: "myFont";
+    src: url("/Poppins/Poppins-Regular.ttf");
+    font-weight: 400;
+}
+@font-face {
+    font-family: "myFont";
+    src: url("/Poppins/Poppins-Light.ttf");
+    font-weight: 200;
+}
+@font-face {
+    font-family: "myFont";
+    src: url("/Poppins/Poppins-Thin.ttf");
+    font-weight: 200;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(229, 225, 235);
+    color: black;
+    font-family: "myFont", Delivery, sans-serif;;
+}
+
+h1 {
+    font-size: 1.6rem;
+    line-height: 2rem;
+}
+h1 span {
+     color: rgb(177, 111, 239);
+}
+
+h2 {
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 3rem;
+}
+
+h1,h2,p {
+    text-align: center;
+}
+
+.account {
+    width: 500px;
+    height: max-content;
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.4);
+    padding: 3rem;
+    margin: auto;
+    margin-top: 6rem;
+    border-radius: .3rem;
+}
+
+input {
+    margin-bottom: 1rem;
+    margin-top: .5rem;
+    border: .5px solid #00000048;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 1rem;
+    width: 100%;
+
+}
+
+form label {
+    font-size: .9rem;
+}
+
+form button {
+    padding: 6px 8px;
+    width: 100%;
+    border: none;
+    color: #fff;
+    border-radius: 4px;
+    font-size: .9rem;
+    background-color: blueviolet;
+}
+
+.account p {
+    margin-top: 1rem;
+    font-size: .9rem;
+}
