@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css')}}">
+</head>
+<body>
+    <header id="header" class="products-header">
+        <a href="{{ url_for('home') }}">
+          <img src="{{ url_for('static', filename='images/inspired-production.png') }}" alt="" class="logo" width="160">
+        </a>
+        <nav>
+          <a href="{{ url_for('about') }}">About Us</a>
+          <a href="{{ url_for('products') }}">Products</a>
+          <a href="{{ url_for('blogs') }}">Blogs</a>
+          <a href="{{ url_for('contact' )}}">Contact Us</a>
+        </nav>
+  
+        <div class="nav-btn">
+          <a class="btn get-in-touch" href="#" target="_blank" rel="noopener noreferrer">Get in Touch</a>
+          <a class="btn login" href="{{ url_for('login')}}" target="_blank">Log In</a>
+        </div>
+        <div class="navicon">
+          <label for="open-menu">
+            <i class="fa fa-navicon"></i>
+          </label>
+          <input type="radio" name="toggle-menu" id="open-menu">
+          <input type="radio" name="toggle-menu" id="close-menu">
+          <div class="mobile-nav">
+            <div class="close-navicon">
+              <label for="close-menu" id="close-menu">
+                <i class="fa fa-times"></i>
+              </label>
+              <a href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='images/inspired-production.png') }}" alt="logo" width="150">
+              </a>
+              <nav>
+                <a href="{{ url_for('about') }}">About Us</a>
+                <a href="{{ url_for('products') }}">Products</a>
+                <a href="{{ url_for('blogs') }}">Blogs</a>
+                <a href="{{ url_for('contact' )}}">Contact Us</a>
+                <a class="btn login" href="{{ url_for('login')}}" target="_blank" rel="noopener noreferrer">Log In</a>
+              </nav>
+            </div>
+            
+          </div>
+        </div>
+    </header>
+
+    <main id="productsMain">
+        <div class="hero">
+            <h1>All Products</h1>
+            <ul>
+                {% for product in products %}
+                <li>
+                    <a href="/product/{{ product[0] }}">
+                        {{ product[1] }} - ${{ product[2] }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </main>
+    
+</body>
+</html>

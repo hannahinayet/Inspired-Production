@@ -45,8 +45,5 @@ let swiper = new Swiper('.swiper', {
             slidesPerView: 5,
         }
     },
-
-    offset: false
-  
 });
   

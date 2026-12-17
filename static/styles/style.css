@@ -276,6 +276,12 @@ main {
     font-weight: 200;
     font-size: 1.8rem;
 }
+.feature-partner .nhs {
+    margin-left: 25px;
+}
+.feature-partner .northstar {
+    filter: invert(1);
+}
 
 .products-slides article {
     height: 300px;
@@ -289,20 +295,22 @@ main {
 }
 
 .products-slides article p {
-    font-size: .61rem;
+    font-size: .81rem;
     font-weight: 600;
 }
 
 .products-slides article span {
-    font-size: .71rem;
-    font-weight: 600;
+    font-size: 1rem;
+    padding-top: 10px;
+    font-weight: 800;
 }
 .products-slides article a {
-    background-color: #000;
+    background-color: #3a85f5;
     padding: 4px 10px;
     border-radius: 4px;
     color: #fff;
     font-size: 1rem;
+    font-weight: 600;
     transition: all ease .5s;
 }
 .products-slides article a:hover {
@@ -352,7 +360,7 @@ section h3 {
 #expertise h4{
     font-size: 1.3rem;
     margin-bottom: 20px;
-    color: #b4b7ef;
+    color: #2e7aeb;
 }
 #expertise article p{
     font-size: 1rem;
@@ -400,6 +408,13 @@ section h3 {
     gap: 15px;
     margin-bottom: 10px;
 }
+.testimonia-slides .profile-data img {
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    object-position: top;
+}
+
 .testimonia-slides .star-rating i.testimonia-slides article p{
     color: #2f4858;
 }
@@ -435,7 +450,7 @@ section h3 {
 
 .swiper-button-prev:hover, 
 .swiper-button-next:hover {
-    background-color: #80ff72;
+    background-color: #cbc5ea;
 }
 .swiper-pangination-bullet {
     background-color: #2f4858;
@@ -452,7 +467,7 @@ section h3 {
 .feature-partner {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 30px;
     padding: 40px ;
 }
@@ -625,6 +640,8 @@ header .navicon .close-navicon{
 }
 
 
+
+
 /*===================HOME PAGE MOBILE RESPONSIVENESS =======================*/
 @media screen and (max-width: 600px) {
     header {
@@ -754,15 +771,21 @@ header .navicon .close-navicon{
         width: 100%;
         justify-content: center;
     }
-
     #solutions img {
         display: none;
+    }
+    #solutions {
+        padding: 10px;
+    }
+    #solutions div {
+        padding-bottom: 90px;
     }
     #solutions div p {
         width: 100%;
     }
     #solutions div a {
-        position: relative;
+        position: absolute;
+        bottom: 30px;
     }
 
     .feature-partner {
@@ -826,7 +849,33 @@ header .navicon .close-navicon{
 }
 
 
-/*--Portal Page-*/
+
+/*------============== Product Page ===============---------*/
+#header.products-header a img {
+    filter: invert(0);
+}
+.products-header a {
+    color: #000;
+}
+#header.products-header .get-in-touch {
+    color: #000;
+    border: 1px solid #023363;
+}
+#header.products-header .login {
+    color: #fff;
+    background-color: #000;
+}
+
+
+
+
+
+
+
+
+
+
+/*-----==========================Portal Page=============----------*/
 .portal-logout {
     background-color: #ff3400;
     padding: .51rem 1rem;

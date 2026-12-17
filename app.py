@@ -3,6 +3,7 @@ from flask import Flask, render_template, request, redirect, session
 from werkzeug.security import generate_password_hash, check_password_hash
 import json
 import os
+import sqlite3
 
 # Innitialise Flask app
 app = Flask(__name__)
@@ -101,6 +102,9 @@ def login():
         return redirect('/portal')
     return render_template('login.html')
 
+
+
+
 # Portal page, shows the user email and username
 @app.route('/portal')
 def portal():
@@ -135,12 +139,6 @@ def logout():
 def about():
     return render_template('about-us.html')
 
-# Route to Products page
-@app.route('/products')
-def products():
-    return render_template('products.html')
-
-
 # Route to Blogs page
 @app.route('/blogs')
 def blogs():
@@ -152,6 +150,115 @@ def contact():
     return render_template('contact.html')
 #----------------------------------------------------
 
-# Run the app
+
+
+
+# Create a route for the URL "/add" "this is the route that add products to the database"
+# This page will help user add new products
+# The page accepts two types of request
+# GET show the form
+# POST process the form submission 
+@app.route("/add", methods=["GET", "POST"])
+def add_product():
+    
+    # Check if someone is logged in
+    if "username" not in session:
+        return render_template("/login")
+    
+    # List of allowed users
+    allowed_users = ["admin_isp", "manager_isp"]
+
+    # Check if current user is allowed
+    if session["username"] not in allowed_users:
+        return "Access denied"
+
+
+    # Checks if the request coming from the browser is a post Request
+    # Post happens when the form is submited
+    if request.method == "POST":
+        #Get the value enterd in the form field names:
+        name = request.form["name"]
+        price = request.form["price"]
+        description = request.form["description"]
+        image = request.form["image"]
+
+        # Connect again to the database so we can insert new products
+        conn = sqlite3.connect("products.db")
+        # Create a cursor to send SQL command to the database
+        cursor = conn.cursor()
+
+        # Now we execute an SQL insert command
+        # this will add new row into the product table and store value
+        cursor.execute(
+            "INSERT INTO products (name, price, description) VALUES (?, ?, ?)",
+            (name, price, description, image)
+        )
+
+        # Save the new product to the database
+        conn.commit()
+        # Close the database connection
+        conn.close()
+        
+        # After adding the product, redirect user to the homepage
+        # Prevent the form from being submited again if the page reloads
+        return redirect("/products")
+    
+    # If the request was GET, user just opened the page
+    # show the add_product.html form
+    return render_template("add_product.html")
+
+ 
+
+# ========== Route to Products page =============]]
+@app.route('/products')
+def products():
+    # Connect the database so we can read the product data
+    conn = sqlite3.connect("products.db")
+
+    # Create a cursor to send sql command
+    cursor = conn.cursor()
+
+    # Ask the database to return all products
+    cursor.execute("SELECT * FROM products")
+
+    # Store all product rows in a variable
+    products = cursor.fetchall()
+
+
+    conn.close()
+    
+    # Send the products data to the html template
+    return render_template('products.html', products=products)
+
+
+
+# ========== Route to Product Details page =============]]
+
+@app.route("/product/<int:id>")
+def product_detail(id):
+
+    #connect database
+    conn = sqlite3.connect("products.db")
+
+    #create cursor
+    cursor = conn.cursor()
+
+    # Find product with the matching id
+    cursor.execute("SELECT * FROM product WHERE id = ?", (id,))
+
+    # Get result
+    product = cursor.fetchone()
+
+    # Close Database
+    conn.close()
+
+    # Send product data to HTML page
+    return render_template("product.html", product=product)
+
+
+
+# [[============== RUN THE APP ===============]]
 if __name__ == '__main__':
-    app.run(debug=True)
+    # app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
